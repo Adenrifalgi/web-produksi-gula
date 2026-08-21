@@ -426,4 +426,6 @@ elif halaman == "Prediksi Produksi":
         st.success(f"### Prediksi Produksi Gula Merah: **{prediksi:,.2f} Kg**")
 
         with st.expander("Lihat rincian fitur turunan yang digunakan"):
-            st.dataframe(data_input, use_container_width=True)
+            df_rincian = data_input.T.reset_index()
+            df_rincian.columns = ["Fitur", "Nilai"]
+            st.dataframe(df_rincian, use_container_width=True, hide_index=True)
